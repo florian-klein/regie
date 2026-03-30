@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "wsm"
+version = "0.1.0"
+description = "macOS workspace manager — launch apps and arrange windows from the CLI"
+requires-python = ">=3.10"
+license = "MIT"
+readme = "README.md"
+authors = [{ name = "Florian Klein" }]
+keywords = ["macos", "window-manager", "workspace", "kitty", "cli"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Environment :: MacOS X",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Desktop Environment",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "click>=8.0",
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+wsm = "wsm.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/fklein97/wsm"
+Repository = "https://github.com/fklein97/wsm"
+Issues = "https://github.com/fklein97/wsm/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/wsm"]
