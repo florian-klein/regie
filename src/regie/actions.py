@@ -20,9 +20,9 @@ def wait(seconds: float) -> None:
 
 def launch_kitty(tabs: list[dict], directory: str) -> str:
     """Launch Kitty with a session file. Returns the remote-control socket path."""
-    socket = f"unix:/tmp/wsm-kitty-{os.getpid()}"
+    socket = f"unix:/tmp/regie-kitty-{os.getpid()}"
 
-    fd, session_path = tempfile.mkstemp(suffix=".kitty-session", prefix="wsm-")
+    fd, session_path = tempfile.mkstemp(suffix=".kitty-session", prefix="regie-")
     try:
         with os.fdopen(fd, "w") as f:
             for i, tab in enumerate(tabs):
@@ -68,7 +68,7 @@ def kitty_send_keys(socket: str, tab_name: str, text: str) -> None:
         raise RuntimeError(
             f"kitty send-text failed: {result.stderr.strip()}\n"
             "Hint: make sure allow_remote_control is enabled in kitty.conf "
-            "(wsm sets it via -o, but your config might override it)."
+            "(regie sets it via -o, but your config might override it)."
         )
 
 

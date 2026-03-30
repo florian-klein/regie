@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "wsm"
+name = "regie"
 version = "0.1.0"
 description = "macOS workspace manager — launch apps and arrange windows from the CLI"
 requires-python = ">=3.10"
@@ -32,12 +32,12 @@ dependencies = [
 ]
 
 [project.scripts]
-wsm = "wsm.cli:main"
+regie = "regie.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/fklein97/wsm"
-Repository = "https://github.com/fklein97/wsm"
-Issues = "https://github.com/fklein97/wsm/issues"
+Homepage = "https://github.com/fklein97/regie"
+Repository = "https://github.com/fklein97/regie"
+Issues = "https://github.com/fklein97/regie/issues"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/wsm"]
+packages = ["src/regie"]

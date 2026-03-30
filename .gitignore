@@ -19,5 +19,5 @@ build/
 .DS_Store
 Thumbs.db
 
-# Personal workspace configs — keep these in ~/.config/wsm/workspaces/
+# Personal workspace configs — keep these in ~/.config/regie/workspaces/
 workspaces/

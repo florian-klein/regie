@@ -1,17 +1,17 @@
-# wsm — macOS workspace manager
+# regie
 
-Launch apps, open terminal tabs, and arrange windows with a single command.
+macOS workspace manager — launch apps, open terminal tabs, and arrange windows with a single command.
 
 ```
-wsm apply thesis
+regie apply thesis
 ```
 
-Define workspaces in simple YAML configs. wsm handles the rest — launching apps, opening [Kitty](https://sw.kovidgoyal.net/kitty/) tabs with specific commands, positioning windows on screen, and sending keystrokes to running programs.
+*Regie* (German for "direction", as in theatrical direction) lets you define workspaces in simple YAML configs. It handles launching apps, opening [Kitty](https://sw.kovidgoyal.net/kitty/) tabs with specific commands, positioning windows on screen, and sending keystrokes to running programs.
 
 ## Install
 
 ```bash
-pip install wsm
+pip install regie
 ```
 
 ## Quick start
@@ -19,10 +19,10 @@ pip install wsm
 Create a workspace:
 
 ```bash
-wsm edit myworkspace
+regie edit myworkspace
 ```
 
-This opens `~/.config/wsm/workspaces/myworkspace.yaml` in your `$EDITOR`. Define your layout:
+This opens `~/.config/regie/workspaces/myworkspace.yaml` in your `$EDITOR`. Define your layout:
 
 ```yaml
 name: myworkspace
@@ -53,16 +53,16 @@ steps:
 Apply it:
 
 ```bash
-wsm apply myworkspace
+regie apply myworkspace
 ```
 
 ## Commands
 
 | Command | Description |
 |---|---|
-| `wsm apply <name>` | Apply a workspace layout (also accepts a path to a `.yaml` file) |
-| `wsm list` | List available workspaces |
-| `wsm edit <name>` | Create or edit a workspace config in `$EDITOR` |
+| `regie apply <name>` | Apply a workspace layout (also accepts a path to a `.yaml` file) |
+| `regie list` | List available workspaces |
+| `regie edit <name>` | Create or edit a workspace config in `$EDITOR` |
 
 ## Step types
 
@@ -129,12 +129,12 @@ Supported positions:
 
 - **macOS** (uses AppleScript / System Events for window management)
 - **[Kitty](https://sw.kovidgoyal.net/kitty/)** terminal (for the `kitty` and `send_keys` steps)
-- **Accessibility permissions**: the terminal you run `wsm` from needs access in System Settings > Privacy & Security > Accessibility
+- **Accessibility permissions**: the terminal you run `regie` from needs access in System Settings > Privacy & Security > Accessibility
 - Kitty remote control is enabled automatically via `-o allow_remote_control=socket-only` at launch
 
 ## Config location
 
-Workspace configs live in `~/.config/wsm/workspaces/*.yaml`.
+Workspace configs live in `~/.config/regie/workspaces/*.yaml`.
 
 ## License
 

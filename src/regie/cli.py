@@ -1,4 +1,4 @@
-"""CLI entry point for wsm."""
+"""CLI entry point for regie."""
 
 import os
 import sys
@@ -10,7 +10,7 @@ import yaml
 from . import actions
 from .screen import get_usable_screen_area, parse_position
 
-CONFIG_DIR = Path.home() / ".config" / "wsm" / "workspaces"
+CONFIG_DIR = Path.home() / ".config" / "regie" / "workspaces"
 
 
 def _resolve_config(name_or_path: str) -> Path:
@@ -25,16 +25,16 @@ def _resolve_config(name_or_path: str) -> Path:
 
     click.echo(f"Workspace '{name_or_path}' not found.", err=True)
     click.echo(f"Looked in: {CONFIG_DIR}", err=True)
-    click.echo(f"Create one with:  wsm edit {name_or_path}", err=True)
+    click.echo(f"Create one with:  regie edit {name_or_path}", err=True)
     sys.exit(1)
 
 
 @click.group()
 def main():
-    """wsm - macOS workspace manager.
+    """regie - macOS workspace manager.
 
     Define workspace layouts in YAML and apply them with a single command.
-    Configs live in ~/.config/wsm/workspaces/*.yaml
+    Configs live in ~/.config/regie/workspaces/*.yaml
     """
 
 
@@ -98,12 +98,12 @@ def apply(name: str):
 def list_workspaces():
     """List available workspaces."""
     if not CONFIG_DIR.exists():
-        click.echo("No workspaces yet. Create one with:  wsm edit <name>")
+        click.echo("No workspaces yet. Create one with:  regie edit <name>")
         return
 
     configs = sorted(CONFIG_DIR.glob("*.y*ml"))
     if not configs:
-        click.echo("No workspaces yet. Create one with:  wsm edit <name>")
+        click.echo("No workspaces yet. Create one with:  regie edit <name>")
         return
 
     for f in configs:
